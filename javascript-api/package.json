@@ -1,0 +1,14 @@
+{
+  "name": "javascript-api",
+  "version": "1.0.0",
+  "description": "Products API con Express.js, Sequelize y SQLite",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "sequelize": "^6.37.5",
+    "sqlite3": "^5.1.7"
+  }
+}
