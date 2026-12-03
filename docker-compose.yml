@@ -6,6 +6,8 @@ services:
     container_name: users-api
     ports:
       - "${USERS_PORT:-8000}:8000"
+    environment:
+      - DATABASE_URL=${USERS_DATABASE_URL:-sqlite:///./users.db}
     volumes:
       - users_data:/app/data
     restart: unless-stopped
@@ -18,7 +20,7 @@ services:
     ports:
       - "${AUTH_PORT:-8001}:8001"
     environment:
-      - DB_PATH=/app/data/auth.db
+      - DATABASE_URL=${AUTH_DATABASE_URL:-jdbc:sqlite:/app/data/auth.db}
     volumes:
       - auth_data:/app/data
     restart: unless-stopped
@@ -33,6 +35,7 @@ services:
     environment:
       - PORT=8002
       - DB_PATH=/app/data/orders.db
+      - DATABASE_URL=${ORDERS_DATABASE_URL:-}
     volumes:
       - orders_data:/app/data
     restart: unless-stopped
@@ -47,6 +50,7 @@ services:
     environment:
       - PORT=8003
       - DB_PATH=/app/data/products.db
+      - DATABASE_URL=${PRODUCTS_DATABASE_URL:-}
     volumes:
       - products_data:/app/data
     restart: unless-stopped

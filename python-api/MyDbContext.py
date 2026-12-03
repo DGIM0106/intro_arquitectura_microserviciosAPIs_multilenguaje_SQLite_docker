@@ -1,9 +1,14 @@
 from sqlmodel import SQLModel, create_engine, Session
 from typing import Annotated
 from fastapi import Depends, FastAPI
+from dotenv import load_dotenv
 import os
 
-string_connection = "sqlite:///./users.db"
+load_dotenv()
+
+string_connection = os.getenv("DATABASE_URL") or "sqlite:///./users.db"
+if string_connection.startswith("postgres://"):
+    string_connection = string_connection.replace("postgres://", "postgresql+psycopg2://", 1)
 
 engine = create_engine(string_connection)
 

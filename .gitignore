@@ -15,8 +15,14 @@ go-api/bin/
 # JavaScript
 javascript-api/node_modules/
 
+# Variables de entorno con credenciales
+.env.example
+
 # SQLite local files
 *.db
 *.db-journal
 *.db-wal
 *.db-shm
+
+#.md
+despliegue.md
